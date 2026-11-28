@@ -66,7 +66,7 @@ _From the repo to Google Docs, one way: push, GitHub Actions, OIDC and WIF, Goog
 
 Drawing diagrams in Mermaid follows from this flow too. [GitHub](glossary:github) renders it directly, a [Diff](glossary:diff) shows the change, and the Workflow can turn it into an image. I dropped draw.io SVG because a Diff does not show what changed.
 
-The six Docs (SPMP, SRS, SDD, STP, SIP, SMP) are created first under my account, because the [Service account](glossary:service-account) the Workflow uses has no Drive storage quota and cannot create new Docs. The pairing of document name and Doc ID is in `.github/google-docs.json`.
+The six Docs (SPMP, SRS, SDD, STP, SIP, SMP) are created first under my account, because the [Service account](glossary:service-account) the Workflow uses has no Drive storage quota and cannot create new Docs. The pairing of document name and Doc ID is in `.github/google-docs.json`. In a repo without this file, the Workflow skips the overwrite in step 5 and the authentication before it, and only keeps the built HTML as an [Artifact](glossary:build-artifact). As of 2026-11-29 Coffee Shop is the only repo with the file; in design-system and open-calls the same Workflow only runs through the build.
 
 ## 5. Keyless auth
 
@@ -92,12 +92,13 @@ I did not use `%` widths in #65 because Google Docs ignores `%` width and `max-w
 
 ## 7. Results and limits
 
-As of 2026-11-28. Sources: `gh run list --workflow docs-sync.yml` and `wc -l` on each repo's `.github/` files.
+As of 2026-11-29. Sources: `gh run list --workflow docs-sync.yml`, the run logs, and `wc -l` on Coffee Shop's `.github/` files.
 
 | Item                               | Value                                                                  |
 | ---------------------------------- | ---------------------------------------------------------------------- |
-| Repos using the sync               | 3                                                                      |
-| Coffee Shop docs-sync total runs   | 33 (11-17 to 11-28): 31 by push (21 succeeded, 10 cancelled), 2 manual |
+| Repos using sync                   | 1 (Coffee Shop)                                                        |
+| Repos that only run the build      | design-system, open-calls                                              |
+| Coffee Shop docs-sync total runs   | 35 (11-17 to 11-28): 33 by push (23 succeeded, 10 cancelled), 2 manual |
 | `build-docs.mjs` / `docs-sync.yml` | 87 lines / 96 lines (Coffee Shop)                                      |
 | Local build result (#64)           | 6 documents, 15 SDD figures (PNG), 2.0 MB of HTML                      |
 | Max image size                     | 624 × 864 px                                                           |

@@ -166,7 +166,7 @@ Documents work as a [stage gate](glossary:stage-gate): the next stage starts onl
 
 Requirement numbers (`FR-12`) are the keys that test names, [PR](glossary:pull-request) descriptions, and the [SDD](glossary:sdd)'s feature subsections use to point at each other. To find one, I open just that line with `grep -rn "FR-12" docs/specs`; the [grep](glossary:grep) result is the trace from requirement to design to test.
 
-This template is used for projects started or migrated on or after 2026-11-16. coffee-shop ([coffee-shop series](/en/blog/side-projects/coffee-shop/coffee-shop-00-overview/)) was the first one moved, and design-system and open-calls (private repos) use it since 11-19. account.stairno.com was the model, but its documents predate the template, so it still has the old structure.
+This template is used for projects started or migrated on or after 2026-11-16. coffee-shop ([coffee-shop series](/en/blog/side-projects/coffee-shop/coffee-shop-00-overview/)) was the first one moved, and design-system and open-calls (private repos) use it since 11-19. coffee-shop is the only repo with [Google Docs](glossary:google-docs) sync turned on. design-system and open-calls have the same [Workflow](glossary:workflow), but without `.github/google-docs.json` it only runs through the [HTML](glossary:html) build. account.stairno.com was the model, but its documents predate the template, so it still has the old structure.
 
 ### By the numbers
 
@@ -183,7 +183,7 @@ As of 2026-11-28. Sources are `git ls-tree` and `grep -c` in each repo, and `wc`
 | design-system `docs/specs/` files, [design rationale](glossary:design-rationale)     | 14, 8 entries                                                                                                  |
 | open-calls `docs/specs/` files, [design rationale](glossary:design-rationale)        | 39, 47 entries                                                                                                 |
 | account.stairno.com [SDD](glossary:sdd) [decision records](glossary:decision-record) | 25 entries                                                                                                     |
-| Repos using [Google Docs](glossary:google-docs) sync                                 | 3                                                                                                              |
+| Repos using [Google Docs](glossary:google-docs) sync                                 | 1 (coffee-shop)                                                                                                |
 
 ## 8. Reflection
 

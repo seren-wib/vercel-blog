@@ -66,7 +66,7 @@ _repo에서 Google Docs로, 한 방향: push, GitHub Actions, OIDC와 WIF, Googl
 
 다이어그램을 Mermaid로 그리는 것도 이 흐름 때문이다. [GitHub](glossary:github)이 바로 렌더링하고, [Diff](glossary:diff)에 변경이 보이고, Workflow가 그림으로 바꿀 수 있다. draw.io SVG는 Diff로 무엇이 바뀌었는지 안 보여서 버렸다.
 
-Doc 여섯 개(SPMP, SRS, SDD, STP, SIP, SMP)는 내 계정으로 먼저 만들어 둔다. Workflow가 쓰는 [Service account](glossary:service-account)에는 Drive 저장 용량이 없어서 새 Doc을 만들 수 없기 때문이다. 문서 이름과 Doc ID의 짝은 `.github/google-docs.json`에 적는다.
+Doc 여섯 개(SPMP, SRS, SDD, STP, SIP, SMP)는 내 계정으로 먼저 만들어 둔다. Workflow가 쓰는 [Service account](glossary:service-account)에는 Drive 저장 용량이 없어서 새 Doc을 만들 수 없기 때문이다. 문서 이름과 Doc ID의 짝은 `.github/google-docs.json`에 적는다. 이 파일이 없는 레포에서는 5번의 덮어쓰기와 그 앞의 인증을 건너뛰고, 만든 HTML을 [Artifact](glossary:build-artifact)로 남기기만 한다. 2026-11-29 기준 이 파일이 있는 레포는 Coffee Shop 하나고, design-system과 open-calls는 같은 Workflow가 빌드까지만 돈다.
 
 ## 5. 키 없는 인증
 
@@ -92,12 +92,13 @@ Doc 여섯 개(SPMP, SRS, SDD, STP, SIP, SMP)는 내 계정으로 먼저 만들�
 
 ## 7. 실행 결과와 한계
 
-2026-11-28 기준. 출처는 `gh run list --workflow docs-sync.yml`, 각 레포 `.github/` 파일 `wc -l`.
+2026-11-29 기준. 출처는 `gh run list --workflow docs-sync.yml`과 실행 로그, Coffee Shop `.github/` 파일 `wc -l`.
 
 | 항목                               | 값                                                         |
 | ---------------------------------- | ---------------------------------------------------------- |
-| 동기화를 쓰는 레포                 | 3개                                                        |
-| Coffee Shop docs-sync 전체 실행    | 33회(11-17 ~ 11-28): push 31회(성공 21, 취소 10), 수동 2회 |
+| 동기화를 쓰는 레포                 | 1개 (Coffee Shop)                                          |
+| 빌드까지만 도는 레포               | design-system, open-calls                                  |
+| Coffee Shop docs-sync 전체 실행    | 35회(11-17 ~ 11-28): push 33회(성공 23, 취소 10), 수동 2회 |
 | `build-docs.mjs` / `docs-sync.yml` | 87줄 / 96줄 (Coffee Shop)                                  |
 | 로컬 빌드 결과(#64)                | 문서 6개, SDD 그림 15장(PNG), HTML 2.0MB                   |
 | 그림 최대 크기                     | 624 × 864 px                                               |

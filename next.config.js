@@ -96,6 +96,11 @@ module.exports = () => {
           source: '/(.*)',
           headers: securityHeaders,
         },
+        {
+          source: '/(.*)',
+          headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+          has: [{ type: 'host', value: 'archive.kibotos.dev' }],
+        },
       ]
     },
     webpack: (config, options) => {
